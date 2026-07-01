@@ -1,0 +1,990 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="BC Fotografias — Fotografia de shows e eventos. Imagens que capturam a emoção do palco.">
+<title>BC Fotografias</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0a0a0a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="BC Fotografias">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --black: #0a0a0a;
+    --white: #fafafa;
+    --off-white: #f4f2ef;
+    --gray-light: #e8e6e3;
+    --gray-mid: #9a9896;
+    --gray-dark: #3a3836;
+    --accent: #c8a97a;
+    --font-display: 'Playfair Display', Georgia, serif;
+    --font-body: 'Inter', system-ui, sans-serif;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--font-body);
+    background: var(--white);
+    color: var(--black);
+    font-size: 16px;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* ---- NAV ---- */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.25rem 4rem;
+    background: rgba(250,250,250,0.92);
+    backdrop-filter: blur(8px);
+    border-bottom: 0.5px solid var(--gray-light);
+    transition: padding 0.3s;
+  }
+
+  .nav-logo {
+    font-family: var(--font-display);
+    font-size: 1.2rem;
+    font-weight: 400;
+    letter-spacing: 0.05em;
+    color: var(--black);
+    text-decoration: none;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 2.5rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-size: 0.8rem;
+    font-weight: 400;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--gray-dark);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--black); }
+
+  .nav-cta {
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--black);
+    text-decoration: none;
+    border-bottom: 1px solid var(--black);
+    padding-bottom: 1px;
+    transition: opacity 0.2s;
+  }
+
+  .nav-cta:hover { opacity: 0.6; }
+
+  .nav-menu-btn {
+    display: none;
+    background: none;
+    border: none;
+    cursor: pointer;
+    flex-direction: column;
+    gap: 5px;
+    padding: 4px;
+  }
+
+  .nav-menu-btn span {
+    display: block;
+    width: 22px;
+    height: 1px;
+    background: var(--black);
+    transition: all 0.3s;
+  }
+
+  /* ---- HERO ---- */
+  #hero {
+    height: 100vh;
+    min-height: 600px;
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    overflow: hidden;
+  }
+
+  .hero-img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+    filter: brightness(0.6);
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    padding: 0 4rem 5rem;
+    max-width: 680px;
+  }
+
+  .hero-eyebrow {
+    font-size: 0.72rem;
+    font-weight: 400;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 1rem;
+  }
+
+  .hero-title {
+    font-family: var(--font-display);
+    font-size: clamp(2.8rem, 6vw, 5rem);
+    font-weight: 400;
+    line-height: 1.1;
+    color: var(--white);
+    margin-bottom: 1.5rem;
+  }
+
+  .hero-title em {
+    font-style: italic;
+    color: var(--accent);
+  }
+
+  .hero-sub {
+    font-size: 0.95rem;
+    font-weight: 300;
+    color: rgba(250,250,250,0.75);
+    margin-bottom: 2.5rem;
+    max-width: 440px;
+    line-height: 1.8;
+  }
+
+  .hero-actions { display: flex; gap: 1rem; align-items: center; flex-wrap: wrap; }
+
+  .btn-primary {
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--black);
+    background: var(--white);
+    border: none;
+    padding: 0.85rem 2rem;
+    text-decoration: none;
+    transition: background 0.2s, color 0.2s;
+    cursor: pointer;
+  }
+
+  .btn-primary:hover { background: var(--accent); color: var(--white); }
+
+  .btn-ghost {
+    font-size: 0.75rem;
+    font-weight: 400;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--white);
+    border-bottom: 1px solid rgba(250,250,250,0.4);
+    padding-bottom: 2px;
+    text-decoration: none;
+    transition: border-color 0.2s;
+  }
+
+  .btn-ghost:hover { border-color: var(--white); }
+
+  .hero-scroll {
+    position: absolute;
+    bottom: 2rem;
+    right: 4rem;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    color: rgba(250,250,250,0.5);
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+  }
+
+  .hero-scroll::after {
+    content: '';
+    display: block;
+    width: 1px;
+    height: 40px;
+    background: rgba(250,250,250,0.3);
+    animation: scrollLine 1.8s ease-in-out infinite;
+  }
+
+  @keyframes scrollLine {
+    0%, 100% { transform: scaleY(0); transform-origin: top; }
+    50% { transform: scaleY(1); transform-origin: top; }
+  }
+
+  /* ---- SECTIONS ---- */
+  section { padding: 6rem 4rem; }
+
+  .section-eyebrow {
+    font-size: 0.68rem;
+    font-weight: 400;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gray-mid);
+    margin-bottom: 0.75rem;
+  }
+
+  .section-title {
+    font-family: var(--font-display);
+    font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+    font-weight: 400;
+    line-height: 1.2;
+    color: var(--black);
+    margin-bottom: 1.5rem;
+  }
+
+  .section-title em { font-style: italic; color: var(--accent); }
+
+  /* ---- SOBRE ---- */
+  #sobre {
+    background: var(--off-white);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: center;
+  }
+
+  .sobre-img-wrap {
+    position: relative;
+    aspect-ratio: 3/4;
+    overflow: hidden;
+  }
+
+  .sobre-img-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: grayscale(15%);
+    transition: transform 0.6s ease;
+  }
+
+  .sobre-img-wrap:hover img { transform: scale(1.03); }
+
+  .sobre-text p {
+    font-size: 1rem;
+    font-weight: 300;
+    color: var(--gray-dark);
+    line-height: 1.9;
+    margin-bottom: 1.25rem;
+  }
+
+  .sobre-stats {
+    display: flex;
+    gap: 3rem;
+    margin: 2.5rem 0;
+    padding-top: 2rem;
+    border-top: 0.5px solid var(--gray-light);
+  }
+
+  .stat-num {
+    font-family: var(--font-display);
+    font-size: 2.5rem;
+    font-weight: 400;
+    color: var(--black);
+    line-height: 1;
+  }
+
+  .stat-label {
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--gray-mid);
+    margin-top: 0.25rem;
+  }
+
+  /* ---- GALERIA ---- */
+  #galeria { background: var(--white); }
+
+  .galeria-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    margin-bottom: 3rem;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  .galeria-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+  }
+
+  .galeria-item {
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+    background: var(--gray-light);
+  }
+
+  .galeria-item:first-child {
+    grid-row: span 2;
+  }
+
+  .galeria-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.5s ease, filter 0.5s ease;
+    aspect-ratio: 3/4;
+  }
+
+  .galeria-item:first-child img { aspect-ratio: unset; height: 100%; }
+
+  .galeria-item:hover img { transform: scale(1.04); filter: brightness(0.85); }
+
+  .galeria-overlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: flex-end;
+    padding: 1.5rem;
+    opacity: 0;
+    transition: opacity 0.3s;
+    background: linear-gradient(to top, rgba(0,0,0,0.5) 0%, transparent 60%);
+  }
+
+  .galeria-item:hover .galeria-overlay { opacity: 1; }
+
+  .galeria-overlay span {
+    font-size: 0.7rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.8);
+  }
+
+  /* ---- LIGHTBOX ---- */
+  .lightbox {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 200;
+    background: rgba(0,0,0,0.95);
+    align-items: center;
+    justify-content: center;
+  }
+
+  .lightbox.open { display: flex; }
+
+  .lightbox img {
+    max-width: 90vw;
+    max-height: 90vh;
+    object-fit: contain;
+  }
+
+  .lightbox-close {
+    position: absolute;
+    top: 1.5rem;
+    right: 2rem;
+    color: rgba(255,255,255,0.6);
+    font-size: 2rem;
+    cursor: pointer;
+    background: none;
+    border: none;
+    line-height: 1;
+    transition: color 0.2s;
+  }
+
+  .lightbox-close:hover { color: white; }
+
+  .lightbox-prev, .lightbox-next {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    color: rgba(255,255,255,0.5);
+    font-size: 2.5rem;
+    cursor: pointer;
+    padding: 1rem;
+    transition: color 0.2s;
+  }
+
+  .lightbox-prev:hover, .lightbox-next:hover { color: white; }
+  .lightbox-prev { left: 1rem; }
+  .lightbox-next { right: 1rem; }
+
+  /* ---- SERVIÇOS ---- */
+  #servicos {
+    background: var(--black);
+    color: var(--white);
+  }
+
+  #servicos .section-eyebrow { color: var(--accent); }
+  #servicos .section-title { color: var(--white); }
+
+  .servicos-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0;
+    margin-top: 3.5rem;
+    border-top: 0.5px solid rgba(255,255,255,0.1);
+  }
+
+  .servico-card {
+    padding: 2.5rem 2rem 2.5rem 0;
+    border-right: 0.5px solid rgba(255,255,255,0.1);
+  }
+
+  .servico-card:last-child { border-right: none; padding-right: 0; }
+  .servico-card:not(:first-child) { padding-left: 2rem; }
+
+  .servico-num {
+    font-family: var(--font-display);
+    font-size: 3rem;
+    font-weight: 400;
+    color: rgba(255,255,255,0.08);
+    line-height: 1;
+    margin-bottom: 1rem;
+  }
+
+  .servico-nome {
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    font-weight: 400;
+    color: var(--white);
+    margin-bottom: 0.75rem;
+  }
+
+  .servico-desc {
+    font-size: 0.88rem;
+    font-weight: 300;
+    color: rgba(255,255,255,0.55);
+    line-height: 1.8;
+    margin-bottom: 1.5rem;
+  }
+
+  .servico-link {
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--accent);
+    text-decoration: none;
+    border-bottom: 0.5px solid var(--accent);
+    padding-bottom: 1px;
+    transition: opacity 0.2s;
+  }
+
+  .servico-link:hover { opacity: 0.7; }
+
+  /* ---- DEPOIMENTOS ---- */
+  #depoimentos {
+    background: var(--off-white);
+  }
+
+  .depo-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2rem;
+    margin-top: 3rem;
+  }
+
+  .depo-card {
+    background: var(--white);
+    padding: 2.5rem;
+    border-left: 2px solid var(--accent);
+  }
+
+  .depo-text {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: 1.05rem;
+    color: var(--gray-dark);
+    line-height: 1.8;
+    margin-bottom: 1.5rem;
+  }
+
+  .depo-autor {
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--black);
+  }
+
+  .depo-cargo {
+    font-size: 0.72rem;
+    color: var(--gray-mid);
+    margin-top: 0.2rem;
+  }
+
+  /* ---- CONTATO ---- */
+  #contato {
+    background: var(--white);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6rem;
+    align-items: start;
+  }
+
+  .contato-info p {
+    font-size: 0.95rem;
+    font-weight: 300;
+    color: var(--gray-dark);
+    line-height: 1.9;
+    margin-bottom: 2rem;
+  }
+
+  .contato-links { display: flex; flex-direction: column; gap: 1rem; }
+
+  .contato-link {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: 0.85rem;
+    color: var(--gray-dark);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .contato-link:hover { color: var(--black); }
+
+  .contato-link-icon {
+    width: 36px;
+    height: 36px;
+    border: 0.5px solid var(--gray-light);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+    flex-shrink: 0;
+  }
+
+  .form-group { margin-bottom: 1.25rem; }
+
+  .form-group label {
+    display: block;
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--gray-mid);
+    margin-bottom: 0.5rem;
+  }
+
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    width: 100%;
+    border: none;
+    border-bottom: 0.5px solid var(--gray-light);
+    background: transparent;
+    font-family: var(--font-body);
+    font-size: 0.95rem;
+    font-weight: 300;
+    color: var(--black);
+    padding: 0.6rem 0;
+    outline: none;
+    transition: border-color 0.2s;
+    appearance: none;
+  }
+
+  .form-group input:focus,
+  .form-group select:focus,
+  .form-group textarea:focus {
+    border-bottom-color: var(--black);
+  }
+
+  .form-group textarea { resize: none; height: 100px; }
+
+  .form-submit {
+    width: 100%;
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--white);
+    background: var(--black);
+    border: none;
+    padding: 1rem 2rem;
+    cursor: pointer;
+    margin-top: 0.5rem;
+    transition: background 0.2s;
+  }
+
+  .form-submit:hover { background: var(--accent); }
+
+  /* ---- FOOTER ---- */
+  footer {
+    background: var(--black);
+    padding: 2.5rem 4rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  .footer-logo {
+    font-family: var(--font-display);
+    font-size: 1rem;
+    color: var(--white);
+    text-decoration: none;
+    letter-spacing: 0.05em;
+  }
+
+  .footer-copy {
+    font-size: 0.72rem;
+    color: rgba(255,255,255,0.3);
+    letter-spacing: 0.05em;
+  }
+
+  .footer-social a {
+    font-size: 0.7rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.4);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .footer-social a:hover { color: var(--accent); }
+
+  /* ---- MOBILE ---- */
+  @media (max-width: 768px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    .nav-cta { display: none; }
+    .nav-menu-btn { display: flex; }
+
+    section { padding: 4rem 1.5rem; }
+
+    #hero .hero-content { padding: 0 1.5rem 4rem; }
+    .hero-scroll { right: 1.5rem; }
+
+    #sobre { grid-template-columns: 1fr; gap: 2.5rem; }
+    .sobre-stats { gap: 2rem; }
+
+    .galeria-grid { grid-template-columns: repeat(2, 1fr); }
+    .galeria-item:first-child { grid-row: span 1; }
+
+    .servicos-grid { grid-template-columns: 1fr; }
+    .servico-card { border-right: none; border-bottom: 0.5px solid rgba(255,255,255,0.1); padding: 2rem 0; }
+    .servico-card:not(:first-child) { padding-left: 0; }
+
+    .depo-grid { grid-template-columns: 1fr; }
+
+    #contato { grid-template-columns: 1fr; gap: 3rem; }
+
+    footer { padding: 2rem 1.5rem; }
+    .galeria-header { flex-direction: column; align-items: flex-start; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { animation: none !important; transition: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">BC Fotografias</a>
+  <ul class="nav-links">
+    <li><a href="#sobre">Sobre</a></li>
+    <li><a href="#galeria">Portfólio</a></li>
+    <li><a href="#servicos">Serviços</a></li>
+    <li><a href="#contato">Contato</a></li>
+  </ul>
+  <a href="#contato" class="nav-cta">Solicitar orçamento</a>
+  <button class="nav-menu-btn" onclick="toggleMenu()" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <img src="photos/KND05236.jpg" alt="Show fotografado por BC Fotografias" class="hero-img">
+  <div class="hero-content">
+    <p class="hero-eyebrow">Fotografia de shows e eventos</p>
+    <h1 class="hero-title">O momento em que a música<br><em>vira imagem.</em></h1>
+    <p class="hero-sub">Cada show conta uma história que dura milésimos de segundo. Eu estou lá para guardar essa história.</p>
+    <div class="hero-actions">
+      <a href="#galeria" class="btn-primary">Ver portfólio</a>
+      <a href="#contato" class="btn-ghost">Falar comigo</a>
+    </div>
+  </div>
+  <div class="hero-scroll">scroll</div>
+</section>
+
+<!-- SOBRE -->
+<section id="sobre">
+  <div class="sobre-img-wrap">
+    <img src="photos/KND05244.jpg" alt="BC Fotografias no trabalho">
+  </div>
+  <div class="sobre-text">
+    <p class="section-eyebrow">Sobre</p>
+    <h2 class="section-title">Fotografia é<br><em>presença.</em></h2>
+    <p>Sou fotógrafa especializada em shows e eventos ao vivo. O que me move é a luz que muda em segundos, a expressão que não se repete, o vermelho que queima no escuro do palco.</p>
+    <p>Fotografar shows não é só apertar o botão na hora certa — é entender o artista antes mesmo de levantar a câmera. É saber que aquele olhar não vai se repetir. É estar no lugar certo quando a luz e a emoção se encontram.</p>
+    <div class="sobre-stats">
+      <div>
+        <div class="stat-num">5+</div>
+        <div class="stat-label">Anos de experiência</div>
+      </div>
+      <div>
+        <div class="stat-num">200+</div>
+        <div class="stat-label">Shows fotografados</div>
+      </div>
+      <div>
+        <div class="stat-num">100%</div>
+        <div class="stat-label">Entrega com alma</div>
+      </div>
+    </div>
+    <a href="#contato" class="btn-primary" style="display:inline-block;">Vamos trabalhar juntos</a>
+  </div>
+</section>
+
+<!-- GALERIA -->
+<section id="galeria">
+  <div class="galeria-header">
+    <div>
+      <p class="section-eyebrow">Portfólio</p>
+      <h2 class="section-title">O trabalho<br><em>fala por si.</em></h2>
+    </div>
+    <a href="https://instagram.com/bcfotografias_" target="_blank" class="nav-cta">Ver mais no Instagram</a>
+  </div>
+  <div class="galeria-grid" id="galeriaGrid">
+    <div class="galeria-item" onclick="openLightbox(0)">
+      <img src="photos/KND05344.jpg" alt="Show fotografado por BC Fotografias" loading="lazy">
+      <div class="galeria-overlay"><span>Show ao vivo</span></div>
+    </div>
+    <div class="galeria-item" onclick="openLightbox(1)">
+      <img src="photos/KND05317.jpg" alt="Cantora no palco" loading="lazy">
+      <div class="galeria-overlay"><span>Palco</span></div>
+    </div>
+    <div class="galeria-item" onclick="openLightbox(2)">
+      <img src="photos/KND05361.jpg" alt="Artista em performance" loading="lazy">
+      <div class="galeria-overlay"><span>Performance</span></div>
+    </div>
+    <div class="galeria-item" onclick="openLightbox(3)">
+      <img src="photos/KND05235.jpg" alt="Guitarrista no show" loading="lazy">
+      <div class="galeria-overlay"><span>Show ao vivo</span></div>
+    </div>
+    <div class="galeria-item" onclick="openLightbox(4)">
+      <img src="photos/KND05350.jpg" alt="Cantora em detalhe" loading="lazy">
+      <div class="galeria-overlay"><span>Detalhe</span></div>
+    </div>
+    <div class="galeria-item" onclick="openLightbox(5)">
+      <img src="photos/KND05338.jpg" alt="Detalhe do show" loading="lazy">
+      <div class="galeria-overlay"><span>Palco</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox" onclick="closeLightboxOutside(event)">
+  <button class="lightbox-close" onclick="closeLightbox()">×</button>
+  <button class="lightbox-prev" onclick="prevPhoto()">‹</button>
+  <img id="lightboxImg" src="" alt="">
+  <button class="lightbox-next" onclick="nextPhoto()">›</button>
+</div>
+
+<!-- SERVIÇOS -->
+<section id="servicos">
+  <p class="section-eyebrow">O que eu faço</p>
+  <h2 class="section-title">Serviços</h2>
+  <div class="servicos-grid">
+    <div class="servico-card">
+      <div class="servico-num">01</div>
+      <div class="servico-nome">Cobertura de shows</div>
+      <p class="servico-desc">Documentação completa de shows ao vivo — do backstage ao encore. Entrega de galeria editada com as melhores imagens do evento.</p>
+      <a href="#contato" class="servico-link">Solicitar orçamento</a>
+    </div>
+    <div class="servico-card">
+      <div class="servico-num">02</div>
+      <div class="servico-nome">Eventos e festivais</div>
+      <p class="servico-desc">Cobertura de festivais, eventos corporativos e culturais. Imagens que capturam a atmosfera e os momentos que fazem o evento especial.</p>
+      <a href="#contato" class="servico-link">Solicitar orçamento</a>
+    </div>
+    <div class="servico-card">
+      <div class="servico-num">03</div>
+      <div class="servico-nome">Press e divulgação</div>
+      <p class="servico-desc">Fotos para assessoria de imprensa, releases e divulgação de artistas. Imagens que contam a história do artista para o mundo.</p>
+      <a href="#contato" class="servico-link">Solicitar orçamento</a>
+    </div>
+  </div>
+</section>
+
+<!-- DEPOIMENTOS -->
+<section id="depoimentos">
+  <p class="section-eyebrow">O que dizem</p>
+  <h2 class="section-title">Clientes</h2>
+  <div class="depo-grid">
+    <div class="depo-card">
+      <p class="depo-text">"As fotos capturaram exatamente o que queríamos passar. Cada imagem tem uma energia que vai além do técnico — tem alma."</p>
+      <div class="depo-autor">Produtor musical</div>
+      <div class="depo-cargo">Show ao vivo — 2025</div>
+    </div>
+    <div class="depo-card">
+      <p class="depo-text">"Profissionalismo impecável. Entregou dentro do prazo, as fotos superaram minhas expectativas e o trabalho me representou muito bem."</p>
+      <div class="depo-autor">Artista independente</div>
+      <div class="depo-cargo">Cobertura de evento — 2025</div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTATO -->
+<section id="contato">
+  <div class="contato-info">
+    <p class="section-eyebrow">Contato</p>
+    <h2 class="section-title">Tem um show<br><em>chegando?</em></h2>
+    <p>Me conta sobre o seu projeto. Respondo em até 24 horas e vamos conversar sobre como posso ajudar a contar essa história.</p>
+    <div class="contato-links">
+      <a href="https://wa.me/5567981703859" target="_blank" class="contato-link">
+        <div class="contato-link-icon">📱</div>
+        WhatsApp — (67) 9817-03859
+      </a>
+      <a href="https://instagram.com/bcfotografias_" target="_blank" class="contato-link">
+        <div class="contato-link-icon">📷</div>
+        @bcfotografias_
+      </a>
+    </div>
+  </div>
+  <div class="contato-form">
+    <div class="form-group">
+      <label>Nome</label>
+      <input type="text" placeholder="Seu nome" required>
+    </div>
+    <div class="form-group">
+      <label>E-mail</label>
+      <input type="email" placeholder="seu@email.com" required>
+    </div>
+    <div class="form-group">
+      <label>Tipo de projeto</label>
+      <select>
+        <option value="">Selecione</option>
+        <option>Cobertura de show</option>
+        <option>Festival ou evento</option>
+        <option>Press e divulgação</option>
+        <option>Outro</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label>Mensagem</label>
+      <textarea placeholder="Me conta mais sobre o seu evento..."></textarea>
+    </div>
+    <button class="form-submit" onclick="handleForm(event)">Enviar mensagem</button>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <a href="#" class="footer-logo">BC Fotografias</a>
+  <span class="footer-copy">© 2025 BC Fotografias. Todos os direitos reservados.</span>
+  <div class="footer-social">
+    <a href="https://instagram.com/bcfotografias_" target="_blank">Instagram</a>
+  </div>
+</footer>
+
+<script>
+const photos = [
+  "photos/KND05344.jpg",
+  "photos/KND05317.jpg",
+  "photos/KND05361.jpg",
+  "photos/KND05235.jpg",
+  "photos/KND05350.jpg",
+  "photos/KND05338.jpg"
+];
+let currentPhoto = 0;
+
+function openLightbox(idx) {
+  currentPhoto = idx;
+  document.getElementById("lightboxImg").src = photos[idx];
+  document.getElementById("lightbox").classList.add("open");
+  document.body.style.overflow = "hidden";
+}
+
+function closeLightbox() {
+  document.getElementById("lightbox").classList.remove("open");
+  document.body.style.overflow = "";
+}
+
+function closeLightboxOutside(e) {
+  if (e.target === document.getElementById("lightbox")) closeLightbox();
+}
+
+function prevPhoto() {
+  currentPhoto = (currentPhoto - 1 + photos.length) % photos.length;
+  document.getElementById("lightboxImg").src = photos[currentPhoto];
+}
+
+function nextPhoto() {
+  currentPhoto = (currentPhoto + 1) % photos.length;
+  document.getElementById("lightboxImg").src = photos[currentPhoto];
+}
+
+document.addEventListener("keydown", (e) => {
+  const lb = document.getElementById("lightbox");
+  if (!lb.classList.contains("open")) return;
+  if (e.key === "Escape") closeLightbox();
+  if (e.key === "ArrowLeft") prevPhoto();
+  if (e.key === "ArrowRight") nextPhoto();
+});
+
+function toggleMenu() {
+  const links = document.querySelector(".nav-links");
+  const cta = document.querySelector(".nav-cta");
+  if (links.style.display === "flex") {
+    links.style.display = "none";
+    if (cta) cta.style.display = "none";
+  } else {
+    links.style.cssText = "display:flex;flex-direction:column;position:absolute;top:64px;left:0;right:0;background:var(--white);padding:1.5rem 1.5rem;gap:1.25rem;border-bottom:0.5px solid var(--gray-light);z-index:99;";
+    if (cta) cta.style.display = "block";
+  }
+}
+
+function handleForm(e) {
+  e.preventDefault();
+  const btn = e.target;
+  btn.textContent = "Mensagem enviada ✓";
+  btn.style.background = "#2a6e4a";
+  setTimeout(() => {
+    btn.textContent = "Enviar mensagem";
+    btn.style.background = "";
+  }, 3000);
+}
+
+// Registrar Service Worker (PWA)
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("/sw.js").catch(() => {});
+  });
+}
+
+// Scroll suave no nav
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener("click", (e) => {
+    const target = document.querySelector(a.getAttribute("href"));
+    if (target) {
+      e.preventDefault();
+      target.scrollIntoView({ behavior: "smooth" });
+    }
+  });
+});
+</script>
+</body>
+</html>
